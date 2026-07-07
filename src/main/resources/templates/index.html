@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoCorporate</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css}">
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">GoCorporate</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/servicios">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/nosotros">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contacto">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container text-center">
+            <h1>Bienvenido a GoCorporate</h1>
+            <p>Soluciones empresariales modernas para la gestión, organización y crecimiento de tu negocio.</p>
+            <a href="/servicios" class="btn btn-primary btn-lg">Ver servicios</a>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <section class="text-center mb-5">
+            <h2>¿Qué hacemos?</h2>
+            <p class="text-muted">
+                GoCorporate es una plataforma diseñada para apoyar procesos empresariales mediante herramientas digitales simples, eficientes y funcionales.
+            </p>
+        </section>
+
+        <section class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-briefcase fs-1 text-primary"></i>
+                        <h5 class="card-title mt-3">Gestión empresarial</h5>
+                        <p class="card-text">
+                            Organización de procesos, usuarios, servicios y datos importantes de la empresa.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-graph-up-arrow fs-1 text-primary"></i>
+                        <h5 class="card-title mt-3">Crecimiento</h5>
+                        <p class="card-text">
+                            Herramientas pensadas para mejorar el rendimiento y la toma de decisiones.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <i class="bi bi-shield-check fs-1 text-primary"></i>
+                        <h5 class="card-title mt-3">Seguridad</h5>
+                        <p class="card-text">
+                            Manejo responsable de información y estructura preparada para futuras conexiones con base de datos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p class="mb-0">© 2026 GoCorporate. Todos los derechos reservados.</p>
+    </footer>
+
+    <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
