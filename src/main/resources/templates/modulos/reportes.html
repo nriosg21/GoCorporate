@@ -1,15 +1,265 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-5">
+
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <div>
+            <span class="text-uppercase fw-bold" style="color:#f97316;">Información empresarial</span>
+            <h1 class="display-5 fw-bold mt-2 mb-2">Reportes</h1>
+            <p class="text-secondary mb-0">Consulte información sobre viajes, solicitudes, presupuestos y gastos.</p>
+        </div>
+        <a th:href="@{/}" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-arrow-left me-2"></i>Volver al inicio
+        </a>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-4">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="service-icon"><i class="bi bi-funnel"></i></div>
+                <div>
+                    <h2 class="h4 fw-bold mb-1">Configuración del reporte</h2>
+                    <p class="text-secondary mb-0">Seleccione los criterios de búsqueda.</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <label for="tipoReporte" class="form-label fw-semibold">Tipo de reporte</label>
+                        <select id="tipoReporte" name="tipoReporte" class="form-select">
+                            <option value="">Seleccione un reporte</option>
+                            <option value="VIAJES">Viajes realizados</option>
+                            <option value="GASTOS_EMPLEADO">Gastos por empleado</option>
+                            <option value="GASTOS_DEPARTAMENTO">Gastos por departamento</option>
+                            <option value="SOLICITUDES">Solicitudes por estado</option>
+                            <option value="PRESUPUESTOS">Presupuesto y gasto real</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <label for="departamento" class="form-label fw-semibold">Departamento</label>
+                        <select id="departamento" name="departamento" class="form-select">
+                            <option value="">Todos los departamentos</option>
+                            <option value="TECNOLOGIA">Tecnología</option>
+                            <option value="FINANZAS">Finanzas</option>
+                            <option value="RECURSOS_HUMANOS">Recursos Humanos</option>
+                            <option value="VENTAS">Ventas</option>
+                            <option value="OPERACIONES">Operaciones</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-lg-2">
+                        <label for="fechaInicial" class="form-label fw-semibold">Fecha inicial</label>
+                        <input id="fechaInicial" name="fechaInicial" type="date" class="form-control">
+                    </div>
+
+                    <div class="col-md-6 col-lg-2">
+                        <label for="fechaFinal" class="form-label fw-semibold">Fecha final</label>
+                        <input id="fechaFinal" name="fechaFinal" type="date" class="form-control">
+                    </div>
+
+                    <div class="col-lg-2 d-flex align-items-end">
+                        <button type="button" class="btn btn-reservar w-100">
+                            <i class="bi bi-search me-2"></i>Generar
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="row g-4 mb-5">
+        <div class="col-md-6 col-xl-3">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-secondary">Viajes realizados</span>
+                        <strong class="display-6 d-block">0</strong>
+                    </div>
+                    <div class="service-icon"><i class="bi bi-airplane"></i></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-secondary">Solicitudes aprobadas</span>
+                        <strong class="display-6 d-block">0</strong>
+                    </div>
+                    <div class="service-icon"><i class="bi bi-check-circle"></i></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-secondary">Presupuesto total</span>
+                        <strong class="h2 d-block mt-2">₡0</strong>
+                    </div>
+                    <div class="service-icon"><i class="bi bi-wallet2"></i></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-secondary">Gasto real</span>
+                        <strong class="h2 d-block mt-2">₡0</strong>
+                    </div>
+                    <div class="service-icon"><i class="bi bi-cash-stack"></i></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="row g-4 mb-5">
+        <div class="col-lg-7">
+            <article class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="h4 fw-bold mb-1">Presupuesto por departamento</h2>
+                            <p class="text-secondary mb-0">Comparación del presupuesto utilizado.</p>
+                        </div>
+                        <span class="badge bg-warning text-dark px-3 py-2">Vista preliminar</span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Tecnología</span><span class="text-secondary">0%</span>
+                        </div>
+                        <div class="progress" style="height:12px;">
+                            <div class="progress-bar bg-warning" style="width:0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Finanzas</span><span class="text-secondary">0%</span>
+                        </div>
+                        <div class="progress" style="height:12px;">
+                            <div class="progress-bar bg-warning" style="width:0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Recursos Humanos</span><span class="text-secondary">0%</span>
+                        </div>
+                        <div class="progress" style="height:12px;">
+                            <div class="progress-bar bg-warning" style="width:0%;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="fw-semibold">Operaciones</span><span class="text-secondary">0%</span>
+                        </div>
+                        <div class="progress" style="height:12px;">
+                            <div class="progress-bar bg-warning" style="width:0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-lg-5">
+            <article class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h2 class="h4 fw-bold mb-1">Estado de solicitudes</h2>
+                    <p class="text-secondary mb-4">Distribución según el estado registrado.</p>
+
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="badge bg-warning text-dark">Pendientes</span><span>Por revisar</span>
+                        </div>
+                        <strong>0</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="badge bg-success">Aprobadas</span><span>Autorizadas</span>
+                        </div>
+                        <strong>0</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center border-bottom py-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="badge bg-danger">Rechazadas</span><span>No autorizadas</span>
+                        </div>
+                        <strong>0</strong>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center py-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="badge bg-secondary">Canceladas</span><span>Canceladas</span>
+                        </div>
+                        <strong>0</strong>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="h4 fw-bold mb-1">Resultados del reporte</h2>
+                    <p class="text-secondary mb-0">La información generada aparecerá en esta tabla.</p>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-success">
+                        <i class="bi bi-file-earmark-excel me-2"></i>Exportar Excel
+                    </button>
+                    <button type="button" class="btn btn-outline-danger">
+                        <i class="bi bi-file-earmark-pdf me-2"></i>Exportar PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Empleado</th>
+                            <th>Departamento</th>
+                            <th>Destino</th>
+                            <th>Fecha del viaje</th>
+                            <th>Presupuesto</th>
+                            <th>Gasto real</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="7" class="text-center text-secondary py-5">
+                                <i class="bi bi-bar-chart-line fs-1 d-block mb-3"></i>
+                                Seleccione los filtros y genere un reporte para visualizar resultados.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
 </html>
