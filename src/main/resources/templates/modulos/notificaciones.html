@@ -1,15 +1,112 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-5">
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <div>
+            <span class="text-uppercase fw-bold" style="color:#f97316;">Centro de avisos</span>
+            <h1 class="display-5 fw-bold mt-2 mb-2">Notificaciones</h1>
+            <p class="text-secondary mb-0">Consulte los avisos relacionados con solicitudes, viajes y reservas.</p>
+        </div>
+        <a th:href="@{/}" class="btn btn-outline-secondary px-4"><i class="bi bi-arrow-left me-2"></i>Volver al inicio</a>
+    </section>
+
+    <section class="row g-4 mb-5">
+        <div class="col-md-4">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><span class="text-secondary">No leídas</span><strong class="display-6 d-block">0</strong></div>
+                    <div class="service-icon"><i class="bi bi-envelope-exclamation"></i></div>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><span class="text-secondary">Leídas</span><strong class="display-6 d-block">0</strong></div>
+                    <div class="service-icon"><i class="bi bi-envelope-check"></i></div>
+                </div>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div><span class="text-secondary">Total de avisos</span><strong class="display-6 d-block">0</strong></div>
+                    <div class="service-icon"><i class="bi bi-bell"></i></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="h4 fw-bold mb-1">Avisos recientes</h2>
+                    <p class="text-secondary mb-0">Los cambios importantes del sistema aparecerán en esta sección.</p>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <select class="form-select" style="max-width:190px;">
+                        <option>Todas</option>
+                        <option>No leídas</option>
+                        <option>Leídas</option>
+                    </select>
+                    <button type="button" class="btn btn-outline-warning"><i class="bi bi-check2-all me-2"></i>Marcar todas como leídas</button>
+                </div>
+            </div>
+
+            <div class="border rounded-4 overflow-hidden">
+                <article class="d-flex align-items-start gap-3 p-4 border-bottom">
+                    <div class="service-icon flex-shrink-0"><i class="bi bi-check-circle"></i></div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <h3 class="h6 fw-bold mb-1">Solicitud aprobada</h3>
+                            <small class="text-secondary">Fecha y hora</small>
+                        </div>
+                        <p class="text-secondary mb-2">Su solicitud de viaje fue aprobada y continuará con el proceso de reserva.</p>
+                        <span class="badge bg-warning text-dark">No leída</span>
+                    </div>
+                </article>
+
+                <article class="d-flex align-items-start gap-3 p-4 border-bottom">
+                    <div class="service-icon flex-shrink-0"><i class="bi bi-calendar-check"></i></div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <h3 class="h6 fw-bold mb-1">Reserva confirmada</h3>
+                            <small class="text-secondary">Fecha y hora</small>
+                        </div>
+                        <p class="text-secondary mb-2">Se confirmó una nueva reserva relacionada con su viaje corporativo.</p>
+                        <span class="badge bg-secondary">Leída</span>
+                    </div>
+                </article>
+
+                <article class="d-flex align-items-start gap-3 p-4">
+                    <div class="service-icon flex-shrink-0"><i class="bi bi-receipt"></i></div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+                            <h3 class="h6 fw-bold mb-1">Comprobante pendiente</h3>
+                            <small class="text-secondary">Fecha y hora</small>
+                        </div>
+                        <p class="text-secondary mb-2">Debe adjuntar el comprobante correspondiente a uno de los gastos registrados.</p>
+                        <span class="badge bg-warning text-dark">No leída</span>
+                    </div>
+                </article>
+            </div>
+
+            <div class="text-center text-secondary py-5">
+                <i class="bi bi-bell-slash fs-1 d-block mb-3"></i>
+                Cuando no existan avisos, se mostrará este mensaje.
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
 </html>
