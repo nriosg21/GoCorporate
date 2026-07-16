@@ -1,15 +1,271 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-5">
+
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <div>
+            <span class="text-uppercase fw-bold" style="color:#f97316;">Organización del viaje</span>
+            <h1 class="display-5 fw-bold mt-2 mb-2">Reservas</h1>
+            <p class="text-secondary mb-0">Registre vuelos, hospedajes y transportes de los viajes aprobados.</p>
+        </div>
+        <a th:href="@{/}" class="btn btn-outline-secondary px-4">
+            <i class="bi bi-arrow-left me-2"></i>Volver al inicio
+        </a>
+    </section>
+
+    <section class="row g-4 mb-5">
+        <div class="col-md-4">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-secondary">Vuelos</span>
+                        <strong class="display-6 d-block">0</strong>
+                    </div>
+                    <div class="service-icon"><i class="bi bi-airplane"></i></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-secondary">Hospedajes</span>
+                        <strong class="display-6 d-block">0</strong>
+                    </div>
+                    <div class="service-icon"><i class="bi bi-building"></i></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="panel-card h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="text-secondary">Transportes</span>
+                        <strong class="display-6 d-block">0</strong>
+                    </div>
+                    <div class="service-icon"><i class="bi bi-car-front"></i></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="service-icon"><i class="bi bi-calendar-plus"></i></div>
+                <div>
+                    <h2 class="h4 fw-bold mb-1">Nueva reserva</h2>
+                    <p class="text-secondary mb-0">Seleccione un viaje aprobado y registre los datos generales.</p>
+                </div>
+            </div>
+
+            <form>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label for="viaje" class="form-label fw-semibold">Viaje aprobado</label>
+                        <select id="viaje" name="viaje" class="form-select" required>
+                            <option value="">Seleccione un viaje</option>
+                            <option value="1">Viaje 001 - Ciudad de Panamá</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="tipoReserva" class="form-label fw-semibold">Tipo de reserva</label>
+                        <select id="tipoReserva" name="tipoReserva" class="form-select" required>
+                            <option value="">Seleccione</option>
+                            <option value="VUELO">Vuelo</option>
+                            <option value="HOSPEDAJE">Hospedaje</option>
+                            <option value="TRANSPORTE">Transporte</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="estadoReserva" class="form-label fw-semibold">Estado</label>
+                        <select id="estadoReserva" name="estadoReserva" class="form-select" required>
+                            <option value="PENDIENTE">Pendiente</option>
+                            <option value="CONFIRMADA">Confirmada</option>
+                            <option value="CANCELADA">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="proveedor" class="form-label fw-semibold">Proveedor</label>
+                        <input id="proveedor" name="proveedor" type="text" class="form-control" placeholder="Nombre del proveedor" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="codigoReserva" class="form-label fw-semibold">Código de reserva</label>
+                        <input id="codigoReserva" name="codigoReserva" type="text" class="form-control" placeholder="Código de confirmación">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="costo" class="form-label fw-semibold">Costo</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₡</span>
+                            <input id="costo" name="costo" type="number" class="form-control" min="0" step="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-5">
+
+                <h3 class="h5 fw-bold mb-4"><i class="bi bi-airplane me-2" style="color:#f97316;"></i>Información del vuelo</h3>
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <label for="aerolinea" class="form-label fw-semibold">Aerolínea</label>
+                        <input id="aerolinea" name="aerolinea" type="text" class="form-control" placeholder="Nombre de la aerolínea">
+                    </div>
+
+                    <div class="col-md-2">
+                        <label for="numeroVuelo" class="form-label fw-semibold">Número de vuelo</label>
+                        <input id="numeroVuelo" name="numeroVuelo" type="text" class="form-control" placeholder="AV-123">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="origen" class="form-label fw-semibold">Origen</label>
+                        <input id="origen" name="origen" type="text" class="form-control" placeholder="Lugar de salida">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="destinoVuelo" class="form-label fw-semibold">Destino</label>
+                        <input id="destinoVuelo" name="destinoVuelo" type="text" class="form-control" placeholder="Lugar de llegada">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="salidaVuelo" class="form-label fw-semibold">Fecha y hora de salida</label>
+                        <input id="salidaVuelo" name="salidaVuelo" type="datetime-local" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="llegadaVuelo" class="form-label fw-semibold">Fecha y hora de llegada</label>
+                        <input id="llegadaVuelo" name="llegadaVuelo" type="datetime-local" class="form-control">
+                    </div>
+                </div>
+
+                <h3 class="h5 fw-bold mb-4"><i class="bi bi-building me-2" style="color:#f97316;"></i>Información del hospedaje</h3>
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <label for="hotel" class="form-label fw-semibold">Hotel</label>
+                        <input id="hotel" name="hotel" type="text" class="form-control" placeholder="Nombre del hotel">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="direccionHotel" class="form-label fw-semibold">Dirección</label>
+                        <input id="direccionHotel" name="direccionHotel" type="text" class="form-control" placeholder="Dirección del hospedaje">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="fechaEntrada" class="form-label fw-semibold">Fecha de entrada</label>
+                        <input id="fechaEntrada" name="fechaEntrada" type="date" class="form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="fechaSalidaHotel" class="form-label fw-semibold">Fecha de salida</label>
+                        <input id="fechaSalidaHotel" name="fechaSalidaHotel" type="date" class="form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="confirmacionHotel" class="form-label fw-semibold">Número de confirmación</label>
+                        <input id="confirmacionHotel" name="confirmacionHotel" type="text" class="form-control" placeholder="Código del hospedaje">
+                    </div>
+                </div>
+
+                <h3 class="h5 fw-bold mb-4"><i class="bi bi-car-front me-2" style="color:#f97316;"></i>Información del transporte</h3>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <label for="tipoTransporte" class="form-label fw-semibold">Tipo de transporte</label>
+                        <select id="tipoTransporte" name="tipoTransporte" class="form-select">
+                            <option value="">Seleccione</option>
+                            <option value="TAXI">Taxi</option>
+                            <option value="VEHICULO_ALQUILADO">Vehículo alquilado</option>
+                            <option value="TRANSPORTE_PRIVADO">Transporte privado</option>
+                            <option value="AUTOBUS">Autobús</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="puntoRecogida" class="form-label fw-semibold">Punto de recogida</label>
+                        <input id="puntoRecogida" name="puntoRecogida" type="text" class="form-control" placeholder="Lugar de recogida">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="puntoDestino" class="form-label fw-semibold">Punto de destino</label>
+                        <input id="puntoDestino" name="puntoDestino" type="text" class="form-control" placeholder="Lugar de destino">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="fechaTransporte" class="form-label fw-semibold">Fecha y hora</label>
+                        <input id="fechaTransporte" name="fechaTransporte" type="datetime-local" class="form-control">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="proveedorTransporte" class="form-label fw-semibold">Proveedor de transporte</label>
+                        <input id="proveedorTransporte" name="proveedorTransporte" type="text" class="form-control" placeholder="Nombre del proveedor">
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+                    <button type="reset" class="btn btn-outline-secondary px-4">Limpiar</button>
+                    <button type="submit" class="btn btn-reservar px-4">
+                        <i class="bi bi-check2-circle me-2"></i>Registrar reserva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="h4 fw-bold mb-1">Reservas registradas</h2>
+                    <p class="text-secondary mb-0">Consulte los servicios asociados con cada viaje.</p>
+                </div>
+
+                <select class="form-select" style="max-width:220px;">
+                    <option>Todos los tipos</option>
+                    <option>Vuelos</option>
+                    <option>Hospedajes</option>
+                    <option>Transportes</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Viaje</th>
+                            <th>Tipo</th>
+                            <th>Proveedor</th>
+                            <th>Código</th>
+                            <th>Costo</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="7" class="text-center text-secondary py-5">
+                                <i class="bi bi-calendar-x fs-1 d-block mb-3"></i>
+                                No existen reservas registradas.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
 </html>
