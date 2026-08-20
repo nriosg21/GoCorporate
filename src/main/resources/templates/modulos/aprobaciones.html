@@ -1,15 +1,463 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
     <body>
-        <div>TODO write content</div>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-5">
+
+            <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+
+                <div>
+                    <span class="text-uppercase fw-bold"
+                          style="color: #f97316;">
+                        Revisión de solicitudes
+                    </span>
+
+                    <h1 class="display-5 fw-bold mt-2 mb-2">
+                        Aprobaciones
+                    </h1>
+
+                    <p class="text-secondary mb-0">
+                        Revise las solicitudes de viaje enviadas por los empleados.
+                    </p>
+                </div>
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-secondary px-4">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Volver al inicio
+
+                </a>
+
+            </section>
+
+            <div th:if="${mensaje}"
+                 class="alert alert-success"
+                 th:text="${mensaje}">
+            </div>
+
+            <div th:if="${mensajeError}" class="alert alert-danger" th:text="${mensajeError}"></div>
+
+            <section class="row g-4 mb-5">
+
+                <div class="col-md-4">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <span class="text-secondary">
+                                    Pendientes
+                                </span>
+
+                                <strong class="display-6 d-block"
+                                        th:text="${#lists.size(solicitudes)}">
+                                    0
+                                </strong>
+                            </div>
+
+                            <div class="service-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <span class="text-secondary">
+                                    Aprobadas
+                                </span>
+
+                                <strong class="display-6 d-block">
+                                    -
+                                </strong>
+                            </div>
+
+                            <div class="service-icon">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <span class="text-secondary">
+                                    Rechazadas
+                                </span>
+
+                                <strong class="display-6 d-block">
+                                    -
+                                </strong>
+                            </div>
+
+                            <div class="service-icon">
+                                <i class="bi bi-x-circle"></i>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <section class="card border-0 shadow-sm mb-5">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                        <div>
+                            <h2 class="h4 fw-bold mb-1">
+                                Solicitudes pendientes
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Seleccione una solicitud para revisar sus detalles.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Empleado</th>
+                                    <th>Destino</th>
+                                    <th>Fecha de salida</th>
+                                    <th>Fecha de regreso</th>
+                                    <th>Presupuesto</th>
+                                    <th>Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr th:if="${#lists.isEmpty(solicitudes)}">
+
+                                    <td colspan="8"
+                                        class="text-center text-secondary py-5">
+
+                                        <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+
+                                        No existen solicitudes pendientes de aprobación.
+
+                                    </td>
+
+                                </tr>
+
+                                <tr th:each="sol : ${solicitudes}">
+
+                                    <td th:text="${sol['ID_SOLICITUD']}"></td>
+
+                                    <td th:text="${sol['NOMBRE_EMPLEADO']}"></td>
+
+                                    <td th:text="${sol['DESTINO']}"></td>
+
+                                    <td th:text="${sol['FECHA_SALIDA']}"></td>
+
+                                    <td th:text="${sol['FECHA_REGRESO']}"></td>
+
+                                    <td th:text="${sol['PRESUPUESTO_ESTIMADO']}"></td>
+
+                                    <td>
+
+                                        <span class="badge bg-warning text-dark"
+                                              th:text="${sol['ESTADO']}">
+                                        </span>
+
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <a class="btn btn-sm btn-outline-primary"
+                                           th:href="@{/modulos/aprobaciones(idSolicitud=${sol['ID_SOLICITUD']})}">
+                                            Revisar
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="card border-0 shadow-sm">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+
+                        <div class="service-icon">
+                            <i class="bi bi-file-earmark-check"></i>
+                        </div>
+
+                        <div>
+                            <h2 class="h4 fw-bold mb-1">
+                                Revisión de solicitud
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Consulte la información y registre una decisión.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div th:if="${solicitud == null}"
+                         class="text-secondary">
+
+                        Elija una solicitud de la tabla anterior haciendo clic en "Revisar".
+
+                    </div>
+
+                    <form th:if="${solicitud != null}"
+                          method="post"
+                          th:action="@{/modulos/aprobaciones/decidir}">
+
+                        <input type="hidden"
+                               name="idSolicitud"
+                               th:value="${solicitud['ID_SOLICITUD']}">
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Empleado
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:value="${solicitud['NOMBRE_EMPLEADO']}"
+                                       disabled>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Destino
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:value="${solicitud['DESTINO']}"
+                                       disabled>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label fw-semibold">
+                                    Fecha de salida
+                                </label>
+
+                                <input type="date"
+                                       class="form-control"
+                                       th:value="${solicitud['FECHA_SALIDA']}"
+                                       disabled>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label fw-semibold">
+                                    Fecha de regreso
+                                </label>
+
+                                <input type="date"
+                                       class="form-control"
+                                       th:value="${solicitud['FECHA_REGRESO']}"
+                                       disabled>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label fw-semibold">
+                                    Presupuesto estimado
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₡
+                                    </span>
+
+                                    <input type="number"
+                                           class="form-control"
+                                           th:value="${solicitud['PRESUPUESTO_ESTIMADO']}"
+                                           disabled>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3">
+
+                                <label class="form-label fw-semibold">
+                                    Estado actual
+                                </label>
+
+                                <input type="text"
+                                       class="form-control"
+                                       th:value="${solicitud['ESTADO']}"
+                                       disabled>
+
+                            </div>
+
+                            <div class="col-12">
+
+                                <label class="form-label fw-semibold">
+                                    Motivo del viaje
+                                </label>
+
+                                <textarea class="form-control"
+                                          rows="3"
+                                          disabled
+                                          th:text="${solicitud['MOTIVO']}">
+                                </textarea>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="idUsuarioAprobador"
+                                       class="form-label fw-semibold">
+
+                                    Aprobado por
+
+                                </label>
+
+                                <select id="idUsuarioAprobador"
+                                        name="idUsuarioAprobador"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Seleccione
+                                    </option>
+
+                                    <option th:each="usr : ${usuarios}"
+                                            th:value="${usr['ID_USUARIO']}"
+                                            th:text="${usr['USUARIO']}">
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="decision"
+                                       class="form-label fw-semibold">
+
+                                    Decisión
+
+                                </label>
+
+                                <select id="decision"
+                                        name="decision"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Seleccione una decisión
+                                    </option>
+
+                                    <option value="APROBADA">
+                                        Aprobar solicitud
+                                    </option>
+
+                                    <option value="RECHAZADA">
+                                        Rechazar solicitud
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-4">
+
+                                <label for="comentario"
+                                       class="form-label fw-semibold">
+
+                                    Comentario de la decisión
+
+                                </label>
+
+                                <textarea id="comentario"
+                                          name="comentario"
+                                          class="form-control"
+                                          rows="1"
+                                          placeholder="Agregue una observación"></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+
+                            <button type="submit"
+                                    class="btn btn-reservar px-4">
+
+                                <i class="bi bi-check2-square me-2"></i>
+
+                                Registrar decisión
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
     </body>
 </html>

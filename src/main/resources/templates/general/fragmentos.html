@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 
 <html lang="es"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:fragment="head">
 
@@ -15,15 +16,12 @@
 
     <title>GoCorporate</title>
 
-    <!-- Bootstrap -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
-    <!-- Iconos -->
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <!-- CSS del proyecto -->
     <link rel="stylesheet"
           th:href="@{/css/estilos.css}">
 
@@ -31,768 +29,251 @@
 
 <body>
 
-    <!-- =====================================================
-         ENCABEZADO GENERAL
-         ===================================================== -->
+<header th:fragment="header"
+        class="bg-white border-bottom shadow-sm">
 
-    <header th:fragment="header"
-            class="bg-white border-bottom shadow-sm">
+    <nav class="container d-flex flex-wrap
+                justify-content-between
+                align-items-center gap-3 py-3">
 
-        <nav class="container d-flex flex-wrap
-                    justify-content-between
-                    align-items-center gap-3 py-3">
+        <a th:href="@{/}"
+           class="d-flex align-items-center gap-2
+                  text-decoration-none text-dark">
 
-            <!-- LOGOTIPO -->
+            <span class="logo-box">
+                <i class="bi bi-airplane-fill"></i>
+            </span>
+
+            <span class="fs-4 fw-bold">
+                GoCorporate
+            </span>
+
+        </a>
+
+        <div class="d-flex flex-wrap
+                    align-items-center gap-2">
 
             <a th:href="@{/}"
-               class="d-flex align-items-center gap-2
-                      text-decoration-none text-dark">
-
-                <span class="logo-box">
-                    <i class="bi bi-airplane-fill"></i>
-                </span>
-
-                <span class="fs-4 fw-bold">
-                    GoCorporate
-                </span>
-
+               class="nav-link px-3">
+                Inicio
             </a>
 
-            <!-- NAVEGACIÓN -->
+            <a th:href="@{/#proceso}"
+               class="nav-link px-3">
+                Proceso
+            </a>
 
-            <div class="d-flex flex-wrap
-                        align-items-center gap-2">
+            <a th:href="@{/#modulos}"
+               class="nav-link px-3">
+                Módulos
+            </a>
 
-                <a th:href="@{/}"
-                   class="nav-link px-3">
+            <div sec:authorize="isAuthenticated()">
 
-                    Inicio
+                <form th:action="@{/logout}"
+                      method="post"
+                      class="m-0">
 
-                </a>
+                    <input type="hidden"
+                           th:name="${_csrf.parameterName}"
+                           th:value="${_csrf.token}">
 
-                <a th:href="@{/#proceso}"
-                   class="nav-link px-3">
+                    <button type="submit"
+                            class="btn btn-reservar px-4">
 
-                    Proceso
+                        <i class="bi bi-box-arrow-right me-2"></i>
+                        Cerrar sesión
 
-                </a>
+                    </button>
 
-                <a th:href="@{/#modulos}"
-                   class="nav-link px-3">
-
-                    Módulos
-
-                </a>
-
-                <a th:href="@{/#acceso}"
-                   class="btn btn-reservar px-4">
-
-                    <i class="bi bi-box-arrow-in-right me-2"></i>
-                    Iniciar sesión
-
-                </a>
+                </form>
 
             </div>
 
-        </nav>
+        </div>
 
-    </header>
+    </nav>
 
+</header>
 
-    <!-- =====================================================
-         CONTENIDO PRINCIPAL
-         ===================================================== -->
 
-    <main th:fragment="inicio">
+<main th:fragment="inicio">
 
-        <!-- =================================================
-             PRESENTACIÓN E INICIO DE SESIÓN
-             ================================================= -->
-
-        <section class="fondo-principal">
-
-            <div class="container">
-
-                <div class="row align-items-center g-5">
-
-                    <!-- INFORMACIÓN PRINCIPAL -->
-
-                    <div class="col-lg-7 info-principal">
-
-                        <span class="badge bg-white
-                                     text-warning px-3 py-2 mb-3">
-
-                            Gestión de viajes corporativos
-
-                        </span>
-
-                        <h1 class="display-3 titulo-main mb-4">
-
-                            Todos los viajes de su empresa
-                            en una sola plataforma
-
-                        </h1>
-
-                        <p class="lead mb-4">
-
-                            GoCorporate permite gestionar solicitudes,
-                            aprobaciones, reservas, gastos,
-                            comprobantes, notificaciones y reportes
-                            relacionados con los viajes laborales.
-
-                        </p>
-
-                        <div class="d-flex flex-wrap gap-3">
-
-                            <a href="#modulos"
-                               class="btn-citas
-                                      text-decoration-none
-                                      text-dark fw-semibold">
-
-                                <i class="bi bi-grid me-2"></i>
-                                Ver módulos
-
-                            </a>
-
-                            <a href="#proceso"
-                               class="btn btn-outline-light
-                                      px-4 py-3 rounded-4 fw-semibold">
-
-                                <i class="bi bi-arrow-down-circle me-2"></i>
-                                Conocer el proceso
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- FORMULARIO DE INICIO DE SESIÓN -->
-
-                    <div class="col-lg-5"
-                         id="acceso">
-
-                        <section class="card border-0
-                                        shadow-lg rounded-4">
-
-                            <div class="card-body p-4 p-md-5">
-
-                                <div class="icon-box
-                                            panel-highlight mb-4">
-
-                                    <i class="bi bi-person-lock fs-4"></i>
-
-                                </div>
-
-                                <h2 class="h3 fw-bold mb-2">
-
-                                    Iniciar sesión
-
-                                </h2>
-
-                                <p class="text-secondary mb-4">
-
-                                    Ingrese las credenciales asignadas
-                                    para acceder a los módulos del sistema.
-
-                                </p>
-
-                                <!-- MENSAJE DE ERROR -->
-
-                                <div th:if="${param.error}"
-                                     class="alert alert-danger">
-
-                                    Usuario o contraseña incorrectos.
-
-                                </div>
-
-                                <!-- MENSAJE DE CIERRE -->
-
-                                <div th:if="${param.logout}"
-                                     class="alert alert-success">
-
-                                    La sesión se cerró correctamente.
-
-                                </div>
-
-                                <form method="post"
-                                      th:action="@{/login}">
-
-                                    <div class="mb-3">
-
-                                        <label for="username"
-                                               class="form-label fw-semibold">
-
-                                            Usuario
-
-                                        </label>
-
-                                        <input id="username"
-                                               name="username"
-                                               type="text"
-                                               class="form-control
-                                                      form-control-lg"
-                                               placeholder="Ingrese su usuario"
-                                               autocomplete="username"
-                                               required>
-
-                                    </div>
-
-                                    <div class="mb-4">
-
-                                        <label for="password"
-                                               class="form-label fw-semibold">
-
-                                            Contraseña
-
-                                        </label>
-
-                                        <input id="password"
-                                               name="password"
-                                               type="password"
-                                               class="form-control
-                                                      form-control-lg"
-                                               placeholder="Ingrese su contraseña"
-                                               autocomplete="current-password"
-                                               required>
-
-                                    </div>
-
-                                    <button type="submit"
-                                            class="btn btn-reservar
-                                                   btn-lg w-100">
-
-                                        <i class="bi
-                                                  bi-box-arrow-in-right
-                                                  me-2"></i>
-
-                                        Iniciar sesión
-
-                                    </button>
-
-                                </form>
-
-                                <p class="small text-secondary
-                                          text-center mt-4 mb-0">
-
-                                    Acceso según el rol asignado:
-                                    empleado, gerente o administrador.
-
-                                </p>
-
-                            </div>
-
-                        </section>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             PROCESO
-             ================================================= -->
-
-        <section id="proceso"
-                 class="py-5 bg-light">
-
-            <div class="container py-4">
-
-                <div class="text-center mb-5">
-
-                    <span class="fw-bold text-uppercase"
-                          style="color: #f97316;">
-
-                        Flujo de trabajo
-
-                    </span>
-
-                    <h2 class="display-6 fw-bold mt-2">
-
-                        Un proceso organizado de principio a fin
-
-                    </h2>
-
-                    <p class="text-secondary">
-
-                        Cada etapa del viaje permanece registrada
-                        dentro del sistema.
-
-                    </p>
-
-                </div>
-
-                <div class="row g-4">
-
-                    <!-- SOLICITUD -->
-
-                    <div class="col-md-6 col-lg-3">
-
-                        <article class="panel-card
-                                        bg-white h-100">
-
-                            <div class="icon-box
-                                        panel-highlight mb-3">
-
-                                <i class="bi
-                                          bi-file-earmark-plus"></i>
-
-                            </div>
-
-                            <h3 class="h5 fw-bold">
-
-                                1. Solicitud
-
-                            </h3>
-
-                            <p class="text-secondary mb-0">
-
-                                El empleado registra el destino,
-                                las fechas, el motivo y el presupuesto.
-
-                            </p>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- APROBACIÓN -->
-
-                    <div class="col-md-6 col-lg-3">
-
-                        <article class="panel-card
-                                        bg-white h-100">
-
-                            <div class="icon-box
-                                        panel-highlight mb-3">
-
-                                <i class="bi bi-check-circle"></i>
-
-                            </div>
-
-                            <h3 class="h5 fw-bold">
-
-                                2. Aprobación
-
-                            </h3>
-
-                            <p class="text-secondary mb-0">
-
-                                El encargado revisa la solicitud
-                                y registra su decisión.
-
-                            </p>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- RESERVA -->
-
-                    <div class="col-md-6 col-lg-3">
-
-                        <article class="panel-card
-                                        bg-white h-100">
-
-                            <div class="icon-box
-                                        panel-highlight mb-3">
-
-                                <i class="bi bi-calendar-check"></i>
-
-                            </div>
-
-                            <h3 class="h5 fw-bold">
-
-                                3. Reserva
-
-                            </h3>
-
-                            <p class="text-secondary mb-0">
-
-                                Se administran los vuelos,
-                                hospedajes y transportes.
-
-                            </p>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- REPORTE -->
-
-                    <div class="col-md-6 col-lg-3">
-
-                        <article class="panel-card
-                                        bg-white h-100">
-
-                            <div class="icon-box
-                                        panel-highlight mb-3">
-
-                                <i class="bi bi-bar-chart"></i>
-
-                            </div>
-
-                            <h3 class="h5 fw-bold">
-
-                                4. Reporte
-
-                            </h3>
-
-                            <p class="text-secondary mb-0">
-
-                                La empresa consulta viajes,
-                                presupuestos y gastos realizados.
-
-                            </p>
-
-                        </article>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =================================================
-             MÓDULOS
-             ================================================= -->
-
-        <section id="modulos"
-                 class="panel-section py-5 bg-white">
-
-            <div class="container py-4">
-
-                <div class="text-center mb-5">
-
-                    <span class="fw-bold text-uppercase"
-                          style="color: #f97316;">
-
-                        Módulos principales
-
-                    </span>
-
-                    <h2 class="display-6 fw-bold mt-2">
-
-                        Herramientas de GoCorporate
-
-                    </h2>
-
-                    <p class="text-secondary">
-
-                        Estas son las secciones principales
-                        que conforman el sistema.
-
-                    </p>
-
-                </div>
-
-                <div class="row g-4">
-
-                    <!-- SOLICITUDES -->
-
-                    <div class="col-md-6 col-lg-4">
-
-                        <article class="panel-card h-100">
-
-                            <div class="service-icon mb-4">
-
-                                <i class="bi bi-file-earmark-text"></i>
-
-                            </div>
-
-                            <h3 class="h4 fw-bold">
-
-                                Solicitudes
-
-                            </h3>
-
-                            <p class="text-secondary">
-
-                                Crear, consultar y dar seguimiento
-                                a las solicitudes de viaje.
-
-                            </p>
-
-                            <a th:href="@{/modulos/solicitudes}"
-                               class="btn-opc
-                                      text-decoration-none
-                                      text-center">
-
-                                Abrir módulo
-
-                            </a>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- APROBACIONES -->
-
-                    <div class="col-md-6 col-lg-4">
-
-                        <article class="panel-card h-100">
-
-                            <div class="service-icon mb-4">
-
-                                <i class="bi bi-person-check"></i>
-
-                            </div>
-
-                            <h3 class="h4 fw-bold">
-
-                                Aprobaciones
-
-                            </h3>
-
-                            <p class="text-secondary">
-
-                                Revisar las solicitudes pendientes
-                                y registrar una decisión.
-
-                            </p>
-
-                            <a th:href="@{/modulos/aprobaciones}"
-                               class="btn-opc
-                                      text-decoration-none
-                                      text-center">
-
-                                Abrir módulo
-
-                            </a>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- RESERVAS -->
-
-                    <div class="col-md-6 col-lg-4">
-
-                        <article class="panel-card h-100">
-
-                            <div class="service-icon mb-4">
-
-                                <i class="bi bi-airplane"></i>
-
-                            </div>
-
-                            <h3 class="h4 fw-bold">
-
-                                Reservas
-
-                            </h3>
-
-                            <p class="text-secondary">
-
-                                Registrar vuelos, hospedajes
-                                y transporte terrestre.
-
-                            </p>
-
-                            <a th:href="@{/modulos/reservas}"
-                               class="btn-opc
-                                      text-decoration-none
-                                      text-center">
-
-                                Abrir módulo
-
-                            </a>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- GASTOS -->
-
-                    <div class="col-md-6 col-lg-4">
-
-                        <article class="panel-card h-100">
-
-                            <div class="service-icon mb-4">
-
-                                <i class="bi bi-receipt"></i>
-
-                            </div>
-
-                            <h3 class="h4 fw-bold">
-
-                                Gastos
-
-                            </h3>
-
-                            <p class="text-secondary">
-
-                                Registrar los gastos y comprobantes
-                                asociados con cada viaje.
-
-                            </p>
-
-                            <a th:href="@{/modulos/gastos}"
-                               class="btn-opc
-                                      text-decoration-none
-                                      text-center">
-
-                                Abrir módulo
-
-                            </a>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- NOTIFICACIONES -->
-
-                    <div class="col-md-6 col-lg-4">
-
-                        <article class="panel-card h-100">
-
-                            <div class="service-icon mb-4">
-
-                                <i class="bi bi-bell"></i>
-
-                            </div>
-
-                            <h3 class="h4 fw-bold">
-
-                                Notificaciones
-
-                            </h3>
-
-                            <p class="text-secondary">
-
-                                Consultar aprobaciones, cambios
-                                y avisos importantes.
-
-                            </p>
-
-                            <a th:href="@{/modulos/notificaciones}"
-                               class="btn-opc
-                                      text-decoration-none
-                                      text-center">
-
-                                Abrir módulo
-
-                            </a>
-
-                        </article>
-
-                    </div>
-
-
-                    <!-- REPORTES -->
-
-                    <div class="col-md-6 col-lg-4">
-
-                        <article class="panel-card h-100">
-
-                            <div class="service-icon mb-4">
-
-                                <i class="bi
-                                          bi-graph-up-arrow"></i>
-
-                            </div>
-
-                            <h3 class="h4 fw-bold">
-
-                                Reportes
-
-                            </h3>
-
-                            <p class="text-secondary">
-
-                                Consultar viajes, presupuestos,
-                                solicitudes y gastos.
-
-                            </p>
-
-                            <a th:href="@{/modulos/reportes}"
-                               class="btn-opc
-                                      text-decoration-none
-                                      text-center">
-
-                                Abrir módulo
-
-                            </a>
-
-                        </article>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- =====================================================
-         PIE DE PÁGINA
-         ===================================================== -->
-
-    <footer th:fragment="footer"
-            class="footer-dark">
+    <section class="fondo-principal">
 
         <div class="container">
 
-            <div class="row align-items-center gy-4">
+            <div class="row align-items-center g-5">
 
-                <div class="col-md-6">
+                <div class="col-lg-7 info-principal">
 
-                    <div class="d-flex
-                                align-items-center gap-3">
+                    <span class="badge bg-white
+                                 text-warning px-3 py-2 mb-3">
 
-                        <span class="logo-box">
+                        Gestión de viajes corporativos
 
-                            <i class="bi bi-airplane-fill"></i>
+                    </span>
 
-                        </span>
+                    <h1 class="display-3 titulo-main mb-4">
 
-                        <div>
+                        Todos los viajes de su empresa
+                        en una sola plataforma
 
-                            <h6 class="mb-1">
+                    </h1>
 
-                                GoCorporate
+                    <p class="lead mb-4">
 
-                            </h6>
+                        GoCorporate permite gestionar solicitudes,
+                        aprobaciones, reservas, gastos,
+                        comprobantes, notificaciones y reportes
+                        relacionados con los viajes laborales.
 
-                            <p class="mb-0">
+                    </p>
 
-                                Sistema de gestión
-                                de viajes corporativos
+                    <div class="d-flex flex-wrap gap-3">
 
-                            </p>
+                        <a href="#modulos"
+                           class="btn-citas
+                                  text-decoration-none
+                                  text-dark fw-semibold">
 
-                        </div>
+                            <i class="bi bi-grid me-2"></i>
+                            Ver módulos
+
+                        </a>
+
+                        <a href="#proceso"
+                           class="btn btn-outline-light
+                                  px-4 py-3 rounded-4 fw-semibold">
+
+                            <i class="bi bi-arrow-down-circle me-2"></i>
+                            Conocer el proceso
+
+                        </a>
 
                     </div>
 
                 </div>
 
-                <div class="col-md-6 text-md-end">
 
-                    <p class="mb-0">
+                <!-- PANEL DE INICIO DE SESIÓN -->
+                <!-- Solo aparece cuando NO hay sesión -->
 
-                        © 2026 GoCorporate.
-                        Proyecto académico.
+                <div class="col-lg-5"
+                     id="acceso"
+                     sec:authorize="isAnonymous()">
 
-                    </p>
+                    <section class="card border-0
+                                    shadow-lg rounded-4">
+
+                        <div class="card-body p-4 p-md-5">
+
+                            <div class="icon-box
+                                        panel-highlight mb-4">
+
+                                <i class="bi bi-person-lock fs-4"></i>
+
+                            </div>
+
+                            <h2 class="h3 fw-bold mb-2">
+                                Iniciar sesión
+                            </h2>
+
+                            <p class="text-secondary mb-4">
+
+                                Ingrese las credenciales asignadas
+                                para acceder a los módulos del sistema.
+
+                            </p>
+
+
+                            <div th:if="${param.error}"
+                                 class="alert alert-danger">
+
+                                Usuario o contraseña incorrectos.
+
+                            </div>
+
+
+                            <div th:if="${param.logout}"
+                                 class="alert alert-success">
+
+                                La sesión se cerró correctamente.
+
+                            </div>
+
+
+                            <form method="post"
+                                  th:action="@{/login}">
+
+                                <div class="mb-3">
+
+                                    <label for="username"
+                                           class="form-label fw-semibold">
+
+                                        Usuario
+
+                                    </label>
+
+                                    <input id="username"
+                                           name="username"
+                                           type="text"
+                                           class="form-control
+                                                  form-control-lg"
+                                           placeholder="Ingrese su usuario"
+                                           autocomplete="username"
+                                           required>
+
+                                </div>
+
+
+                                <div class="mb-4">
+
+                                    <label for="password"
+                                           class="form-label fw-semibold">
+
+                                        Contraseña
+
+                                    </label>
+
+                                    <input id="password"
+                                           name="password"
+                                           type="password"
+                                           class="form-control
+                                                  form-control-lg"
+                                           placeholder="Ingrese su contraseña"
+                                           autocomplete="current-password"
+                                           required>
+
+                                </div>
+
+
+                                <button type="submit"
+                                        class="btn btn-reservar
+                                               btn-lg w-100">
+
+                                    <i class="bi
+                                              bi-box-arrow-in-right
+                                              me-2"></i>
+
+                                    Iniciar sesión
+
+                                </button>
+
+                            </form>
+
+
+                            <p class="small text-secondary
+                                      text-center mt-4 mb-0">
+
+                                Acceso según el rol asignado:
+                                empleado, gerente o administrador.
+
+                            </p>
+
+                        </div>
+
+                    </section>
 
                 </div>
 
@@ -800,7 +281,472 @@
 
         </div>
 
-    </footer>
+    </section>
+
+
+    <section id="proceso"
+             class="py-5 bg-light">
+
+        <div class="container py-4">
+
+            <div class="text-center mb-5">
+
+                <span class="fw-bold text-uppercase"
+                      style="color: #f97316;">
+
+                    Flujo de trabajo
+
+                </span>
+
+                <h2 class="display-6 fw-bold mt-2">
+
+                    Un proceso organizado de principio a fin
+
+                </h2>
+
+                <p class="text-secondary">
+
+                    Cada etapa del viaje permanece registrada
+                    dentro del sistema.
+
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="panel-card
+                                    bg-white h-100">
+
+                        <div class="icon-box
+                                    panel-highlight mb-3">
+
+                            <i class="bi bi-file-earmark-plus"></i>
+
+                        </div>
+
+                        <h3 class="h5 fw-bold">
+                            1. Solicitud
+                        </h3>
+
+                        <p class="text-secondary mb-0">
+
+                            El empleado registra el destino,
+                            las fechas, el motivo y el presupuesto.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="panel-card
+                                    bg-white h-100">
+
+                        <div class="icon-box
+                                    panel-highlight mb-3">
+
+                            <i class="bi bi-check-circle"></i>
+
+                        </div>
+
+                        <h3 class="h5 fw-bold">
+                            2. Aprobación
+                        </h3>
+
+                        <p class="text-secondary mb-0">
+
+                            El encargado revisa la solicitud
+                            y registra su decisión.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="panel-card
+                                    bg-white h-100">
+
+                        <div class="icon-box
+                                    panel-highlight mb-3">
+
+                            <i class="bi bi-calendar-check"></i>
+
+                        </div>
+
+                        <h3 class="h5 fw-bold">
+                            3. Reserva
+                        </h3>
+
+                        <p class="text-secondary mb-0">
+
+                            Se administran los vuelos,
+                            hospedajes y transportes.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-3">
+
+                    <article class="panel-card
+                                    bg-white h-100">
+
+                        <div class="icon-box
+                                    panel-highlight mb-3">
+
+                            <i class="bi bi-bar-chart"></i>
+
+                        </div>
+
+                        <h3 class="h5 fw-bold">
+                            4. Reporte
+                        </h3>
+
+                        <p class="text-secondary mb-0">
+
+                            La empresa consulta viajes,
+                            presupuestos y gastos realizados.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="modulos"
+             class="panel-section py-5 bg-white">
+
+        <div class="container py-4">
+
+            <div class="text-center mb-5">
+
+                <span class="fw-bold text-uppercase"
+                      style="color: #f97316;">
+
+                    Módulos principales
+
+                </span>
+
+                <h2 class="display-6 fw-bold mt-2">
+
+                    Herramientas de GoCorporate
+
+                </h2>
+
+                <p class="text-secondary">
+
+                    Estas son las secciones principales
+                    que conforman el sistema.
+
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <div class="col-md-6 col-lg-4"
+                     sec:authorize="hasAnyRole('EMPLEADO','GERENTE','ADMINISTRADOR')">
+
+                    <article class="panel-card h-100">
+
+                        <div class="service-icon mb-4">
+
+                            <i class="bi bi-file-earmark-text"></i>
+
+                        </div>
+
+                        <h3 class="h4 fw-bold">
+                            Solicitudes
+                        </h3>
+
+                        <p class="text-secondary">
+
+                            Crear, consultar y dar seguimiento
+                            a las solicitudes de viaje.
+
+                        </p>
+
+                        <a th:href="@{/modulos/solicitudes}"
+                           class="btn-opc
+                                  text-decoration-none
+                                  text-center">
+
+                            Abrir módulo
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4"
+                     sec:authorize="hasAnyRole('GERENTE','ADMINISTRADOR')">
+
+                    <article class="panel-card h-100">
+
+                        <div class="service-icon mb-4">
+
+                            <i class="bi bi-person-check"></i>
+
+                        </div>
+
+                        <h3 class="h4 fw-bold">
+                            Aprobaciones
+                        </h3>
+
+                        <p class="text-secondary">
+
+                            Revisar las solicitudes pendientes
+                            y registrar una decisión.
+
+                        </p>
+
+                        <a th:href="@{/modulos/aprobaciones}"
+                           class="btn-opc
+                                  text-decoration-none
+                                  text-center">
+
+                            Abrir módulo
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4"
+                     sec:authorize="hasAnyRole('EMPLEADO','GERENTE','ADMINISTRADOR')">
+
+                    <article class="panel-card h-100">
+
+                        <div class="service-icon mb-4">
+
+                            <i class="bi bi-airplane"></i>
+
+                        </div>
+
+                        <h3 class="h4 fw-bold">
+                            Reservas
+                        </h3>
+
+                        <p class="text-secondary">
+
+                            Registrar vuelos, hospedajes
+                            y transporte terrestre.
+
+                        </p>
+
+                        <a th:href="@{/modulos/reservas}"
+                           class="btn-opc
+                                  text-decoration-none
+                                  text-center">
+
+                            Abrir módulo
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4"
+                     sec:authorize="hasAnyRole('EMPLEADO','GERENTE','ADMINISTRADOR')">
+
+                    <article class="panel-card h-100">
+
+                        <div class="service-icon mb-4">
+
+                            <i class="bi bi-receipt"></i>
+
+                        </div>
+
+                        <h3 class="h4 fw-bold">
+                            Gastos
+                        </h3>
+
+                        <p class="text-secondary">
+
+                            Registrar los gastos y comprobantes
+                            asociados con cada viaje.
+
+                        </p>
+
+                        <a th:href="@{/modulos/gastos}"
+                           class="btn-opc
+                                  text-decoration-none
+                                  text-center">
+
+                            Abrir módulo
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4"
+                     sec:authorize="hasAnyRole('EMPLEADO','GERENTE','ADMINISTRADOR')">
+
+                    <article class="panel-card h-100">
+
+                        <div class="service-icon mb-4">
+
+                            <i class="bi bi-bell"></i>
+
+                        </div>
+
+                        <h3 class="h4 fw-bold">
+                            Notificaciones
+                        </h3>
+
+                        <p class="text-secondary">
+
+                            Consultar aprobaciones, cambios
+                            y avisos importantes.
+
+                        </p>
+
+                        <a th:href="@{/modulos/notificaciones}"
+                           class="btn-opc
+                                  text-decoration-none
+                                  text-center">
+
+                            Abrir módulo
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="col-md-6 col-lg-4"
+                     sec:authorize="hasAnyRole('GERENTE','ADMINISTRADOR')">
+
+                    <article class="panel-card h-100">
+
+                        <div class="service-icon mb-4">
+
+                            <i class="bi bi-graph-up-arrow"></i>
+
+                        </div>
+
+                        <h3 class="h4 fw-bold">
+                            Reportes
+                        </h3>
+
+                        <p class="text-secondary">
+
+                            Consultar viajes, presupuestos,
+                            solicitudes y gastos.
+
+                        </p>
+
+                        <a th:href="@{/modulos/reportes}"
+                           class="btn-opc
+                                  text-decoration-none
+                                  text-center">
+
+                            Abrir módulo
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer th:fragment="footer"
+        class="footer-dark">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-md-6">
+
+                <div class="d-flex
+                            align-items-center gap-3">
+
+                    <span class="logo-box">
+
+                        <i class="bi bi-airplane-fill"></i>
+
+                    </span>
+
+                    <div>
+
+                        <h6 class="mb-1">
+                            GoCorporate
+                        </h6>
+
+                        <p class="mb-0">
+
+                            Sistema de gestión
+                            de viajes corporativos
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 text-md-end">
+
+                <p class="mb-0">
+
+                    © 2026 GoCorporate.
+                    Proyecto académico.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
 
 </body>
 

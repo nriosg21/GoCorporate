@@ -1,15 +1,990 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
     <body>
-        <div>TODO write content</div>
-    </body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+
+        <main class="container py-5">
+
+            <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+
+                <div>
+
+                    <span class="text-uppercase fw-bold"
+                          style="color:#f97316;">
+
+                        Control financiero
+
+                    </span>
+
+
+                    <h1 class="display-5 fw-bold mt-2 mb-2">
+
+                        Gastos
+
+                    </h1>
+
+
+                    <p class="text-secondary mb-0">
+
+                        Registre los gastos y comprobantes asociados con cada viaje.
+
+                    </p>
+
+                </div>
+
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-secondary px-4">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+
+                    Volver al inicio
+
+                </a>
+
+            </section>
+
+
+
+            <section class="row g-4 mb-5">
+
+
+                <!-- TOTAL -->
+
+                <div class="col-md-4">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <span class="text-secondary">
+                                    Total registrado
+                                </span>
+
+
+                                <strong class="h2 d-block mt-2">
+
+                                    ₡<span th:text="${totalRegistrado}">
+                                        0
+                                    </span>
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-cash-stack"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+
+                <div class="col-md-4">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <span class="text-secondary">
+                                    Gastos registrados
+                                </span>
+
+
+                                <strong class="display-6 d-block"
+                                        th:text="${gastosRegistrados}">
+
+                                    0
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-receipt"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- PENDIENTES -->
+
+                <div class="col-md-4">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <span class="text-secondary">
+                                    Comprobantes pendientes
+                                </span>
+
+
+                                <strong class="display-6 d-block"
+                                        th:text="${comprobantesPendientes}">
+
+                                    0
+
+                                </strong>
+
+                            </div>
+
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-file-earmark-x"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+
+            <section class="card border-0 shadow-sm mb-5">
+
+                <div class="card-body p-4 p-md-5">
+
+
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+
+                        <div class="service-icon">
+
+                            <i class="bi bi-receipt-cutoff"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <h2 class="h4 fw-bold mb-1"
+                                th:text="${editarGasto != null ? 'Editar gasto' : 'Registrar gasto'}">
+
+                                Registrar gasto
+
+                            </h2>
+
+
+                            <p class="text-secondary mb-0">
+
+                                <span th:if="${editarGasto == null}">
+
+                                    Complete la información del gasto realizado durante el viaje.
+
+                                </span>
+
+                                <span th:if="${editarGasto != null}">
+
+                                    Modifique la información del gasto seleccionado.
+
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+
+                    <form th:if="${editarGasto == null}"
+                          th:action="@{/modulos/gastos}"
+                          method="post"
+                          enctype="multipart/form-data">
+
+
+                        <div class="row g-4">
+
+
+                            <!-- VIAJE -->
+
+                            <div class="col-md-6">
+
+                                <label for="viaje"
+                                       class="form-label fw-semibold">
+
+                                    Viaje
+
+                                </label>
+
+
+                                <select id="viaje"
+                                        name="idViaje"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+
+                                        Seleccione un viaje
+
+                                    </option>
+
+
+                                    <option th:each="viaje : ${viajes}"
+                                            th:value="${viaje.ID_VIAJE}"
+                                            th:text="${'Viaje hacia ' + viaje['DESTINO']}"
+                                            Viaje
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+
+                        <div class="col-md-3">
+
+                            <label for="categoria"
+                                   class="form-label fw-semibold">
+
+                                Categoría
+
+                            </label>
+
+
+                            <select id="categoria"
+                                    name="categoria"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    Seleccione
+                                </option>
+
+                                <option value="ALIMENTACION">
+                                    Alimentación
+                                </option>
+
+                                <option value="TRANSPORTE">
+                                    Transporte
+                                </option>
+
+                                <option value="HOSPEDAJE">
+                                    Hospedaje
+                                </option>
+
+                                <option value="COMBUSTIBLE">
+                                    Combustible
+                                </option>
+
+                                <option value="OTRO">
+                                    Otro
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+
+                        <div class="col-md-3">
+
+                            <label for="fechaGasto"
+                                   class="form-label fw-semibold">
+
+                                Fecha del gasto
+
+                            </label>
+
+
+                            <input id="fechaGasto"
+                                   name="fechaGasto"
+                                   type="date"
+                                   class="form-control"
+                                   required>
+
+                        </div>
+
+
+
+                        <!-- MONTO -->
+
+                        <div class="col-md-4">
+
+                            <label for="monto"
+                                   class="form-label fw-semibold">
+
+                                Monto
+
+                            </label>
+
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    ₡
+                                </span>
+
+
+                                <input id="monto"
+                                       name="monto"
+                                       type="number"
+                                       class="form-control"
+                                       min="1"
+                                       step="0.01"
+                                       placeholder="0.00"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+
+
+                        <div class="col-md-8">
+
+                            <label for="descripcion"
+                                   class="form-label fw-semibold">
+
+                                Descripción
+
+                            </label>
+
+
+                            <input id="descripcion"
+                                   name="descripcion"
+                                   type="text"
+                                   class="form-control"
+                                   placeholder="Detalle del gasto realizado">
+
+                        </div>
+
+
+
+                        <!-- COMPROBANTE -->
+
+                        <div class="col-12">
+
+                            <label for="comprobante"
+                                   class="form-label fw-semibold">
+
+                                Comprobante
+
+                            </label>
+
+
+                            <input id="comprobante"
+                                   name="comprobante"
+                                   type="file"
+                                   class="form-control"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+
+
+                            <small class="text-secondary">
+
+                                Formatos permitidos: PDF, JPG y PNG.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- BOTONES -->
+
+                    <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+
+
+                        <button type="reset"
+                                class="btn btn-outline-secondary px-4">
+
+                            Limpiar
+
+                        </button>
+
+
+                        <button type="submit"
+                                class="btn btn-reservar px-4">
+
+                            <i class="bi bi-save me-2"></i>
+
+                            Registrar gasto
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+
+                <form th:if="${editarGasto != null}"
+                      th:action="@{/modulos/gastos/editar}"
+                      method="post"
+                      enctype="multipart/form-data">
+
+
+                    <input type="hidden"
+                           name="idGasto"
+                           th:value="${editarGasto.ID_GASTO}">
+
+
+                    <div class="row g-4">
+
+
+
+                        <div class="col-md-6">
+
+                            <label for="viajeEditar"
+                                   class="form-label fw-semibold">
+
+                                Viaje
+
+                            </label>
+
+
+                            <select id="viajeEditar"
+                                    name="idViaje"
+                                    class="form-select"
+                                    required>
+
+                                <option th:each="viaje : ${viajes}"
+                                        th:value="${viaje.ID_VIAJE}"
+                                        th:text="'Viaje #' + ${viaje.ID_VIAJE}"
+                                        th:selected="${viaje.ID_VIAJE == editarGasto.ID_VIAJE}">
+
+                                    Viaje
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+
+                        <div class="col-md-3">
+
+                            <label for="categoriaEditar"
+                                   class="form-label fw-semibold">
+
+                                Categoría
+
+                            </label>
+
+
+                            <select id="categoriaEditar"
+                                    name="categoria"
+                                    class="form-select"
+                                    required>
+
+
+                                <option value="ALIMENTACION"
+                                        th:selected="${editarGasto.CATEGORIA == 'ALIMENTACION'}">
+
+                                    Alimentación
+
+                                </option>
+
+
+                                <option value="TRANSPORTE"
+                                        th:selected="${editarGasto.CATEGORIA == 'TRANSPORTE'}">
+
+                                    Transporte
+
+                                </option>
+
+
+                                <option value="HOSPEDAJE"
+                                        th:selected="${editarGasto.CATEGORIA == 'HOSPEDAJE'}">
+
+                                    Hospedaje
+
+                                </option>
+
+
+                                <option value="COMBUSTIBLE"
+                                        th:selected="${editarGasto.CATEGORIA == 'COMBUSTIBLE'}">
+
+                                    Combustible
+
+                                </option>
+
+
+                                <option value="OTRO"
+                                        th:selected="${editarGasto.CATEGORIA == 'OTRO'}">
+
+                                    Otro
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+
+                        <!-- FECHA -->
+
+                        <div class="col-md-3">
+
+                            <label for="fechaGastoEditar"
+                                   class="form-label fw-semibold">
+
+                                Fecha del gasto
+
+                            </label>
+
+
+                            <input id="fechaGastoEditar"
+                                   name="fechaGasto"
+                                   type="date"
+                                   class="form-control"
+                                   th:value="${#dates.format(editarGasto.FECHA_GASTO, 'yyyy-MM-dd')}"
+                                   required>
+
+                        </div>
+
+
+
+                        <!-- MONTO -->
+
+                        <div class="col-md-4">
+
+                            <label for="montoEditar"
+                                   class="form-label fw-semibold">
+
+                                Monto
+
+                            </label>
+
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    ₡
+                                </span>
+
+
+                                <input id="montoEditar"
+                                       name="monto"
+                                       type="number"
+                                       class="form-control"
+                                       min="1"
+                                       step="0.01"
+                                       th:value="${editarGasto.MONTO}"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- DESCRIPCION -->
+                        <!-- DESCRIPCION -->
+
+                        <div class="col-md-8">
+
+                            <label for="descripcionEditar"
+                                   class="form-label fw-semibold">
+
+                                Descripción
+
+                            </label>
+
+                            <input id="descripcionEditar"
+                                   name="descripcion"
+                                   type="text"
+                                   class="form-control"
+                                   th:value="${editarGasto.DESCRIPCION}"
+                                   required>
+
+                        </div>
+
+
+                        <!-- COMPROBANTE -->
+
+                        <div class="col-12">
+
+                            <label for="comprobanteEditar"
+                                   class="form-label fw-semibold">
+
+                                Comprobante
+
+                            </label>
+
+                            <input id="comprobanteEditar"
+                                   name="comprobante"
+                                   type="file"
+                                   class="form-control"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+
+                            <small class="text-secondary">
+
+                                Seleccione un nuevo comprobante si desea reemplazar el actual.
+
+                            </small>
+
+                            <div th:if="${editarGasto.COMPROBANTE != null}"
+                                 class="mt-2">
+
+                                <span class="text-success">
+
+                                    Comprobante actual:
+
+                                </span>
+
+                                <strong th:text="${editarGasto.COMPROBANTE}">
+
+                                    comprobante.pdf
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTONES -->
+
+                    <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+
+
+                        <a th:href="@{/modulos/gastos}"
+                           class="btn btn-outline-secondary px-4">
+
+                            Cancelar
+
+                        </a>
+
+
+                        <button type="submit"
+                                class="btn btn-reservar px-4">
+
+                            <i class="bi bi-save me-2"></i>
+
+                            Guardar cambios
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ===================================================== -->
+        <!-- GASTOS REGISTRADOS -->
+        <!-- ===================================================== -->
+
+        <section class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+
+                    <div>
+
+                        <h2 class="h4 fw-bold mb-1">
+
+                            Gastos registrados
+
+                        </h2>
+
+
+                        <p class="text-secondary mb-0">
+
+                            Consulte los gastos y comprobantes relacionados con sus viajes.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- FILTRO -->
+
+                    <select class="form-select"
+                            style="max-width:220px;">
+
+                        <option value="">
+                            Todas las categorías
+                        </option>
+
+                        <option value="ALIMENTACION">
+                            Alimentación
+                        </option>
+
+                        <option value="TRANSPORTE">
+                            Transporte
+                        </option>
+
+                        <option value="HOSPEDAJE">
+                            Hospedaje
+                        </option>
+
+                        <option value="COMBUSTIBLE">
+                            Combustible
+                        </option>
+
+                        <option value="OTRO">
+                            Otro
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- ================================================= -->
+                <!-- TABLA -->
+                <!-- ================================================= -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Viaje
+                                </th>
+
+                                <th>
+                                    Categoría
+                                </th>
+
+                                <th>
+                                    Descripción
+                                </th>
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                                <th>
+                                    Monto
+                                </th>
+
+                                <th>
+                                    Comprobante
+                                </th>
+
+                                <th class="text-center">
+                                    Acciones
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+
+                        <tbody>
+
+
+                            <!-- ================================================= -->
+                            <!-- GASTOS -->
+                            <!-- ================================================= -->
+
+                            <tr th:each="gasto : ${gastos}">
+
+
+                                <!-- VIAJE -->
+
+                                <td th:text="${gasto.ID_VIAJE}">
+                                    -
+                                </td>
+
+
+
+                                <!-- CATEGORIA -->
+
+                                <td th:text="${gasto.CATEGORIA}">
+                                    -
+                                </td>
+
+
+
+                                <!-- DESCRIPCION -->
+
+                                <td th:text="${gasto.DESCRIPCION}">
+                                    -
+                                </td>
+
+
+
+                                <!-- FECHA -->
+
+                                <td th:text="${gasto.FECHA_GASTO}">
+                                    -
+                                </td>
+
+
+
+                                <!-- MONTO -->
+
+                                <td>
+
+                                    ₡<span th:text="${gasto.MONTO}">
+                                        0
+                                    </span>
+
+                                </td>
+
+
+
+
+                                <td>
+
+
+                                    <span th:if="${gasto.COMPROBANTE != null}"
+                                          class="text-success">
+
+                                        <i class="bi bi-check-circle me-1"></i>
+
+                                        Disponible
+
+                                    </span>
+
+
+                                    <span th:if="${gasto.COMPROBANTE == null}"
+                                          class="text-secondary">
+
+                                        <i class="bi bi-file-earmark-x me-1"></i>
+
+                                        Pendiente
+
+                                    </span>
+
+                                </td>
+
+
+
+                                <!-- ================================================= -->
+                                <!-- ACCIONES -->
+                                <!-- ================================================= -->
+
+                                <td class="text-center">
+
+                                    <div class="d-flex justify-content-center gap-2">
+
+
+                                        <!-- EDITAR -->
+
+                                        <a th:href="@{/modulos/gastos(idGasto=${gasto.ID_GASTO})}"
+                                           class="btn btn-sm btn-outline-primary"
+                                           title="Editar gasto">
+
+                                            <i class="bi bi-pencil"></i>
+
+                                        </a>
+
+
+
+                                        <!-- ELIMINAR -->
+
+                                        <form th:action="@{/modulos/gastos/eliminar}"
+                                              method="post"
+                                              class="d-inline">
+
+
+                                            <input type="hidden"
+                                                   name="idGasto"
+                                                   th:value="${gasto.ID_GASTO}">
+
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    title="Eliminar gasto">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+
+                            <tr th:if="${#lists.isEmpty(gastos)}">
+
+                                <td colspan="7"
+                                    class="text-center text-secondary py-5">
+
+                                    <i class="bi bi-receipt fs-1 d-block mb-3"></i>
+
+                                    No existen gastos registrados.
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+
+</body>
+
 </html>

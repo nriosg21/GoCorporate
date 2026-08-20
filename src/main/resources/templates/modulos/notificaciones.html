@@ -1,15 +1,299 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{general/fragmentos :: head}"></head>
+
+<body>
+
+<header th:replace="~{general/fragmentos :: header}"></header>
+
+<main class="container py-5">
+
+    <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+
+        <div>
+            <span class="text-uppercase fw-bold"
+                  style="color:#f97316;">
+                Centro de avisos
+            </span>
+
+            <h1 class="display-5 fw-bold mt-2 mb-2">
+                Notificaciones
+            </h1>
+
+            <p class="text-secondary mb-0">
+                Consulte los avisos relacionados con solicitudes, viajes y reservas.
+            </p>
+        </div>
+
+        <a th:href="@{/}"
+           class="btn btn-outline-secondary px-4">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Volver al inicio
+
+        </a>
+
+    </section>
+
+
+    <div th:if="${mensaje}"
+         class="alert alert-success">
+
+        <i class="bi bi-check-circle me-2"></i>
+
+        <span th:text="${mensaje}">
+            Operación realizada correctamente.
+        </span>
+
+    </div>
+
+
+    <section class="row g-4 mb-5">
+
+        <div class="col-md-4">
+
+            <article class="panel-card h-100">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <span class="text-secondary">
+                            No leídas
+                        </span>
+
+                        <strong class="display-6 d-block"
+                                th:text="${noLeidas}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-envelope-exclamation"></i>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <article class="panel-card h-100">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <span class="text-secondary">
+                            Leídas
+                        </span>
+
+                        <strong class="display-6 d-block"
+                                th:text="${leidas}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-envelope-check"></i>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <article class="panel-card h-100">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <span class="text-secondary">
+                            Total de avisos
+                        </span>
+
+                        <strong class="display-6 d-block"
+                                th:text="${total}">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="service-icon">
+
+                        <i class="bi bi-bell"></i>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <section class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                <div>
+
+                    <h2 class="h4 fw-bold mb-1">
+                        Avisos recientes
+                    </h2>
+
+                    <p class="text-secondary mb-0">
+                        Los cambios importantes del sistema aparecerán en esta sección.
+                    </p>
+
+                </div>
+
+
+                <form th:action="@{/modulos/notificaciones/marcar-todas}"
+                      method="post">
+
+                    <button type="submit"
+                            class="btn btn-outline-warning">
+
+                        <i class="bi bi-check2-all me-2"></i>
+
+                        Marcar todas como leídas
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div th:if="${notificaciones != null and !notificaciones.isEmpty()}"
+                 class="border rounded-4 overflow-hidden">
+
+
+                <article th:each="notificacion : ${notificaciones}"
+                         class="d-flex align-items-start gap-3 p-4 border-bottom">
+
+
+                    <div class="service-icon flex-shrink-0">
+
+                        <i class="bi bi-bell"></i>
+
+                    </div>
+
+
+                    <div class="flex-grow-1">
+
+                        <div class="d-flex flex-wrap justify-content-between gap-2">
+
+                            <h3 class="h6 fw-bold mb-1">
+
+                                <span th:text="${notificacion.MENSAJE}">
+                                    Notificación
+                                </span>
+
+                            </h3>
+
+
+                            <small class="text-secondary"
+                                   th:text="${notificacion.FECHA_ENVIO}">
+
+                                Fecha y hora
+
+                            </small>
+
+                        </div>
+
+
+                        <p class="text-secondary mb-2">
+
+                            Notificación relacionada con su actividad en el sistema.
+
+                        </p>
+
+
+                        <div class="d-flex align-items-center gap-2">
+
+
+                            <span th:if="${notificacion.ESTADO == 'NO_LEIDA'}"
+                                  class="badge bg-warning text-dark">
+
+                                No leída
+
+                            </span>
+
+
+                            <span th:if="${notificacion.ESTADO == 'LEIDA'}"
+                                  class="badge bg-secondary">
+
+                                Leída
+
+                            </span>
+
+
+                            <form th:if="${notificacion.ESTADO == 'NO_LEIDA'}"
+                                  th:action="@{/modulos/notificaciones/marcar}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       th:value="${notificacion.ID_NOTIFICACION}">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-secondary">
+
+                                    Marcar como leída
+
+                                </button>
+
+                            </form>
+
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div th:if="${notificaciones == null or notificaciones.isEmpty()}"
+                 class="text-center text-secondary py-5">
+
+                <i class="bi bi-bell-slash fs-1 d-block mb-3"></i>
+
+                No tiene notificaciones actualmente.
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+</body>
+
 </html>

@@ -1,15 +1,649 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
     <body>
-        <div>TODO write content</div>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-5">
+
+    
+            <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+
+                <div>
+
+                    <span class="text-uppercase fw-bold"
+                          style="color:#f97316;">
+                        Información empresarial
+                    </span>
+
+                    <h1 class="display-5 fw-bold mt-2 mb-2">
+                        Reportes
+                    </h1>
+
+                    <p class="text-secondary mb-0">
+                        Consulte información sobre viajes, solicitudes,
+                        presupuestos y gastos.
+                    </p>
+
+                </div>
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-secondary px-4">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Volver al inicio
+
+                </a>
+
+            </section>
+
+
+    
+            <section class="card border-0 shadow-sm mb-5">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+
+                        <div class="service-icon">
+                            <i class="bi bi-funnel"></i>
+                        </div>
+
+                        <div>
+
+                            <h2 class="h4 fw-bold mb-1">
+                                Configuración del reporte
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Seleccione los criterios de búsqueda.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+             
+                    <form th:action="@{/modulos/reportes}"
+                          method="get">
+
+                        <div class="row g-4">
+
+                            <!-- TIPO DE REPORTE -->
+
+                            <div class="col-md-6 col-lg-3">
+
+                                <label for="tipoReporte"
+                                       class="form-label fw-semibold">
+
+                                    Tipo de reporte
+
+                                </label>
+
+                                <select id="tipoReporte"
+                                        name="tipoReporte"
+                                        class="form-select">
+
+                                    <option value="VIAJES"
+                                            th:selected="${tipoReporte == 'VIAJES'}">
+
+                                        Viajes realizados
+
+                                    </option>
+
+                                    <option value="SOLICITUDES"
+                                            th:selected="${tipoReporte == 'SOLICITUDES'}">
+
+                                        Solicitudes por estado
+
+                                    </option>
+
+                                    <option value="PRESUPUESTOS"
+                                            th:selected="${tipoReporte == 'PRESUPUESTOS'}">
+
+                                        Presupuesto y gasto real
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <div class="col-md-6 col-lg-3">
+
+                                <label for="departamento"
+                                       class="form-label fw-semibold">
+
+                                    Departamento
+
+                                </label>
+
+                                <select id="departamento"
+                                        name="departamento"
+                                        class="form-select">
+
+                                    <option value="">
+                                        Todos los departamentos
+                                    </option>
+
+                                    <option value="Tecnología"
+                                            th:selected="${departamentoSeleccionado == 'Tecnología'}">
+                                        Tecnología
+                                    </option>
+
+                                    <option value="Finanzas"
+                                            th:selected="${departamentoSeleccionado == 'Finanzas'}">
+                                        Finanzas
+                                    </option>
+
+                                    <option value="Recursos Humanos"
+                                            th:selected="${departamentoSeleccionado == 'Recursos Humanos'}">
+                                        Recursos Humanos
+                                    </option>
+
+                                    <option value="Operaciones"
+                                            th:selected="${departamentoSeleccionado == 'Operaciones'}">
+                                        Operaciones
+                                    </option>
+
+                                    <option value="Ventas"
+                                            th:selected="${departamentoSeleccionado == 'Ventas'}">
+                                        Ventas
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+
+                            <div class="col-md-6 col-lg-2">
+
+                                <label for="fechaInicio"
+                                       class="form-label fw-semibold">
+
+                                    Fecha inicial
+
+                                </label>
+
+                                <input type="date"
+                                       id="fechaInicio"
+                                       name="fechaInicio"
+                                       class="form-control"
+                                       th:value="${fechaInicio}">
+
+                            </div>
+
+
+
+                            <div class="col-md-6 col-lg-2">
+
+                                <label for="fechaFin"
+                                       class="form-label fw-semibold">
+
+                                    Fecha final
+
+                                </label>
+
+                                <input type="date"
+                                       id="fechaFin"
+                                       name="fechaFin"
+                                       class="form-control"
+                                       th:value="${fechaFin}">
+
+                            </div>
+
+
+
+                            <div class="col-lg-2 d-flex align-items-end">
+
+                                <button type="submit"
+                                        class="btn btn-reservar w-100">
+
+                                    <i class="bi bi-search me-2"></i>
+                                    Generar
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+
+            <section class="row g-4 mb-5">
+
+
+                <div class="col-md-6 col-xl-3">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <span class="text-secondary">
+                                    Viajes realizados
+                                </span>
+
+                                <strong class="display-6 d-block"
+                                        th:text="${viajesRealizados}">
+
+                                    0
+
+                                </strong>
+
+                            </div>
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-airplane"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- SOLICITUDES -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <span class="text-secondary">
+                                    Solicitudes aprobadas
+                                </span>
+
+                                <strong class="display-6 d-block"
+                                        th:text="${solicitudesAprobadas}">
+
+                                    0
+
+                                </strong>
+
+                            </div>
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-check-circle"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- PRESUPUESTO -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <span class="text-secondary">
+                                    Presupuesto total
+                                </span>
+
+                                <strong class="h2 d-block mt-2">
+
+                                    ₡<span th:text="${presupuestoTotal}">
+                                        0
+                                    </span>
+
+                                </strong>
+
+                            </div>
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-wallet2"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- GASTO -->
+
+                <div class="col-md-6 col-xl-3">
+
+                    <article class="panel-card h-100">
+
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+
+                                <span class="text-secondary">
+                                    Gasto real
+                                </span>
+
+                                <strong class="h2 d-block mt-2">
+
+                                    ₡<span th:text="${gastoReal}">
+                                        0
+                                    </span>
+
+                                </strong>
+
+                            </div>
+
+                            <div class="service-icon">
+
+                                <i class="bi bi-cash-stack"></i>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ========================================================= -->
+            <!-- PRESUPUESTO POR DEPARTAMENTO -->
+            <!-- ========================================================= -->
+
+            <section class="card border-0 shadow-sm mb-5"
+                     th:if="${tipoReporte == 'PRESUPUESTOS'}">
+
+                <div class="card-body p-4">
+
+                    <div class="mb-4">
+
+                        <h2 class="h4 fw-bold mb-1">
+                            Presupuesto por departamento
+                        </h2>
+
+                        <p class="text-secondary mb-0">
+                            Comparación del presupuesto utilizado.
+                        </p>
+
+                    </div>
+
+
+                    <!-- DATOS REALES DEL PACKAGE -->
+
+                    <div th:if="${presupuestosDepartamentos != null}"
+                         th:each="presupuesto : ${presupuestosDepartamentos}"
+                         class="mb-4">
+
+                        <div class="d-flex justify-content-between mb-2">
+
+                            <span class="fw-semibold"
+                                  th:text="${presupuesto.departamento}">
+
+                                Departamento
+
+                            </span>
+
+                            <span class="text-secondary">
+
+                                <span th:text="${presupuesto.porcentajeUsado}">
+                                    0
+                                </span>%
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress"
+                             style="height:12px;">
+
+                            <div class="progress-bar bg-warning"
+                                 role="progressbar"
+                                 th:style="'width:' + ${presupuesto.porcentajeUsado} + '%;'">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex justify-content-between mt-2">
+
+                            <small class="text-secondary">
+
+                                Presupuesto:
+                                ₡<span th:text="${presupuesto.presupuestoTotal}">
+                                    0
+                                </span>
+
+                            </small>
+
+                            <small class="text-secondary">
+
+                                Gasto:
+                                ₡<span th:text="${presupuesto.gastoReal}">
+                                    0
+                                </span>
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div th:if="${presupuestosDepartamentos == null || #lists.isEmpty(presupuestosDepartamentos)}"
+                         class="text-center text-secondary py-4">
+
+                        No hay información de presupuesto disponible.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+      
+            <section class="card border-0 shadow-sm mb-5"
+                     th:if="${tipoReporte == 'SOLICITUDES'}">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4 fw-bold mb-1">
+                        Estado de solicitudes
+                    </h2>
+
+                    <p class="text-secondary mb-4">
+                        Distribución según el estado registrado.
+                    </p>
+
+
+                    <div th:each="estado : ${estadosSolicitudes}"
+                         class="d-flex justify-content-between align-items-center border-bottom py-3">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <span class="badge bg-secondary"
+                                  th:text="${estado.estado}">
+
+                                ESTADO
+
+                            </span>
+
+                        </div>
+
+                        <strong th:text="${estado.cantidad}">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div th:if="${estadosSolicitudes == null || #lists.isEmpty(estadosSolicitudes)}"
+                         class="text-center text-secondary py-4">
+
+                        No hay información de solicitudes disponible.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+          
+            <section class="card border-0 shadow-sm"
+                     th:if="${tipoReporte == 'VIAJES'}">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                        <div>
+
+                            <h2 class="h4 fw-bold mb-1">
+                                Resultados del reporte
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Viajes encontrados según los filtros seleccionados.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Empleado</th>
+                                    <th>Departamento</th>
+                                    <th>Destino</th>
+                                    <th>Fecha del viaje</th>
+                                    <th>Presupuesto</th>
+                                    <th>Gasto real</th>
+                                    <th>Estado</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <!-- RESULTADOS -->
+
+                                <tr th:each="reporte : ${reportes}">
+
+                                    <td th:text="${reporte.empleado}">
+                                        Empleado
+                                    </td>
+
+                                    <td th:text="${reporte.departamento}">
+                                        Departamento
+                                    </td>
+
+                                    <td th:text="${reporte.destino}">
+                                        Destino
+                                    </td>
+
+                                    <td th:text="${reporte.fechaViaje}">
+                                        Fecha
+                                    </td>
+
+                                    <td>
+
+                                        ₡<span th:text="${reporte.presupuesto}">
+                                            0
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        ₡<span th:text="${reporte.gastoReal}">
+                                            0
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span class="badge bg-secondary"
+                                              th:text="${reporte.estado}">
+
+                                            Estado
+
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+
+                                <!-- SIN RESULTADOS -->
+
+                                <tr th:if="${reportes == null || #lists.isEmpty(reportes)}">
+
+                                    <td colspan="7"
+                                        class="text-center text-secondary py-5">
+
+                                        <i class="bi bi-bar-chart-line fs-1 d-block mb-3"></i>
+
+                                        No se encontraron resultados
+                                        para los filtros seleccionados.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
     </body>
+
 </html>

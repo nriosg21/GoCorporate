@@ -1,15 +1,1188 @@
+
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
     <body>
-        <div>TODO write content</div>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container py-5">
+
+            <section class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+
+                <div>
+
+                    <span class="text-uppercase fw-bold"
+                          style="color:#f97316;">
+                        Gestión operativa
+                    </span>
+
+                    <h1 class="display-5 fw-bold mt-2 mb-2">
+                        Reservas
+                    </h1>
+
+                    <p class="text-secondary mb-0">
+                        Registre y administre las reservas asociadas con cada viaje.
+                    </p>
+
+                </div>
+
+                <a th:href="@{/}"
+                   class="btn btn-outline-secondary px-4">
+
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Volver al inicio
+
+                </a>
+
+            </section>
+
+
+            <section class="card border-0 shadow-sm mb-5">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="d-flex align-items-center gap-3 mb-4">
+
+                        <div class="service-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </div>
+
+                        <div>
+
+                            <h2 class="h4 fw-bold mb-1"
+                                th:text="${editarReserva != null ? 'Editar reserva' : 'Registrar reserva'}">
+
+                                Registrar reserva
+
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+
+                                <span th:if="${editarReserva == null}">
+                                    Complete la información de la reserva.
+                                </span>
+
+                                <span th:if="${editarReserva != null}">
+                                    Modifique la información de la reserva seleccionada.
+                                </span>
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========================================================= -->
+                    <!-- REGISTRAR -->
+                    <!-- ========================================================= -->
+
+                    <form th:if="${editarReserva == null}"
+                          th:action="@{/modulos/reservas/registrar}"
+                          method="post"
+                          id="formReserva">
+
+                        <div class="row g-4">
+
+                            <!-- VIAJE -->
+
+                            <div class="col-md-6">
+
+                                <label for="viaje"
+                                       class="form-label fw-semibold">
+
+                                    Viaje
+
+                                </label>
+
+                                <select id="viaje"
+                                        name="idViaje"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Seleccione un viaje
+                                    </option>
+
+                                    <option th:each="viaje : ${viajes}"
+                                            th:value="${viaje['ID_VIAJE']}"
+                                            th:text="${viaje['DESTINO']}">
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- TIPO -->
+
+                            <div class="col-md-3">
+
+                                <label for="tipoReserva"
+                                       class="form-label fw-semibold">
+
+                                    Tipo de reserva
+
+                                </label>
+
+                                <select id="tipoReserva"
+                                        name="tipoReserva"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="">
+                                        Seleccione
+                                    </option>
+
+                                    <option value="VUELO">
+                                        Vuelo
+                                    </option>
+
+                                    <option value="HOSPEDAJE">
+                                        Hospedaje
+                                    </option>
+
+                                    <option value="TRANSPORTE">
+                                        Transporte
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- ESTADO -->
+
+                            <div class="col-md-3">
+
+                                <label for="estadoReserva"
+                                       class="form-label fw-semibold">
+
+                                    Estado
+
+                                </label>
+
+                                <select id="estadoReserva"
+                                        name="estadoReserva"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="PENDIENTE">
+                                        Pendiente
+                                    </option>
+
+                                    <option value="CONFIRMADA">
+                                        Confirmada
+                                    </option>
+
+                                    <option value="CANCELADA">
+                                        Cancelada
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- COSTO -->
+
+                            <div class="col-md-4">
+
+                                <label for="costo"
+                                       class="form-label fw-semibold">
+
+                                    Costo
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₡
+                                    </span>
+
+                                    <input id="costo"
+                                           name="costo"
+                                           type="number"
+                                           class="form-control"
+                                           min="0"
+                                           step="0.01"
+                                           placeholder="0.00"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- PROVEEDOR -->
+
+                            <div class="col-md-4">
+
+                                <label for="proveedor"
+                                       class="form-label fw-semibold">
+
+                                    Proveedor
+
+                                </label>
+
+                                <input id="proveedor"
+                                       name="proveedor"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Nombre del proveedor"
+                                       required>
+
+                            </div>
+
+
+                            <!-- CODIGO -->
+
+                            <div class="col-md-4">
+
+                                <label for="codigoReserva"
+                                       class="form-label fw-semibold">
+
+                                    Código de reserva
+
+                                </label>
+
+                                <input id="codigoReserva"
+                                       name="codigoReserva"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Código de reserva"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ===================================================== -->
+                        <!-- DETALLE VUELO -->
+                        <!-- ===================================================== -->
+
+                        <div id="detalleVuelo"
+                             class="row g-4 mt-2"
+                             style="display:none;">
+
+                            <div class="col-12">
+
+                                <h3 class="h5 fw-bold mb-0">
+                                    Información del vuelo
+                                </h3>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="aerolinea"
+                                       class="form-label fw-semibold">
+
+                                    Aerolínea
+
+                                </label>
+
+                                <input id="aerolinea"
+                                       name="aerolinea"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. Copa Airlines"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="numeroVuelo"
+                                       class="form-label fw-semibold">
+
+                                    Número de vuelo
+
+                                </label>
+
+                                <input id="numeroVuelo"
+                                       name="numeroVuelo"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. CM-145"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="origen"
+                                       class="form-label fw-semibold">
+
+                                    Origen
+
+                                </label>
+
+                                <input id="origen"
+                                       name="origen"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. San José"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="destino"
+                                       class="form-label fw-semibold">
+
+                                    Destino
+
+                                </label>
+
+                                <input id="destino"
+                                       name="destino"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. Ciudad de Panamá"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="fechaSalida"
+                                       class="form-label fw-semibold">
+
+                                    Fecha y hora de salida
+
+                                </label>
+
+                                <input id="fechaSalida"
+                                       name="fechaSalida"
+                                       type="datetime-local"
+                                       class="form-control"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="fechaLlegada"
+                                       class="form-label fw-semibold">
+
+                                    Fecha y hora de llegada
+
+                                </label>
+
+                                <input id="fechaLlegada"
+                                       name="fechaLlegada"
+                                       type="datetime-local"
+                                       class="form-control"
+                                       disabled>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ===================================================== -->
+                        <!-- DETALLE HOSPEDAJE -->
+                        <!-- ===================================================== -->
+
+                        <div id="detalleHospedaje"
+                             class="row g-4 mt-2"
+                             style="display:none;">
+
+                            <div class="col-12">
+
+                                <h3 class="h5 fw-bold mb-0">
+                                    Información del hospedaje
+                                </h3>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="hotel"
+                                       class="form-label fw-semibold">
+
+                                    Hotel
+
+                                </label>
+
+                                <input id="hotel"
+                                       name="hotel"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Nombre del hotel"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="direccion"
+                                       class="form-label fw-semibold">
+
+                                    Dirección
+
+                                </label>
+
+                                <input id="direccion"
+                                       name="direccion"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Dirección del hotel"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <label for="fechaEntrada"
+                                       class="form-label fw-semibold">
+
+                                    Fecha de entrada
+
+                                </label>
+
+                                <input id="fechaEntrada"
+                                       name="fechaEntrada"
+                                       type="date"
+                                       class="form-control"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <label for="fechaSalidaHospedaje"
+                                       class="form-label fw-semibold">
+
+                                    Fecha de salida
+
+                                </label>
+
+                                <input id="fechaSalidaHospedaje"
+                                       name="fechaSalidaHospedaje"
+                                       type="date"
+                                       class="form-control"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <label for="numeroConfirmacion"
+                                       class="form-label fw-semibold">
+
+                                    Número de confirmación
+
+                                </label>
+
+                                <input id="numeroConfirmacion"
+                                       name="numeroConfirmacion"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. PAN-45821"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="costoHospedaje"
+                                       class="form-label fw-semibold">
+
+                                    Costo total del hospedaje
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₡
+                                    </span>
+
+                                    <input id="costoHospedaje"
+                                           name="costoTotalHospedaje"
+                                           type="number"
+                                           class="form-control"
+                                           min="0"
+                                           step="0.01"
+                                           placeholder="0.00"
+                                           disabled>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ===================================================== -->
+                        <!-- DETALLE TRANSPORTE -->
+                        <!-- ===================================================== -->
+
+                        <div id="detalleTransporte"
+                             class="row g-4 mt-2"
+                             style="display:none;">
+
+                            <div class="col-12">
+
+                                <h3 class="h5 fw-bold mb-0">
+                                    Información del transporte
+                                </h3>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="proveedorTransporte"
+                                       class="form-label fw-semibold">
+
+                                    Proveedor
+
+                                </label>
+
+                                <input id="proveedorTransporte"
+                                       name="proveedorTransporte"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. Panama Shuttle"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="tipoTransporte"
+                                       class="form-label fw-semibold">
+
+                                    Tipo de transporte
+
+                                </label>
+
+                                <input id="tipoTransporte"
+                                       name="tipoTransporte"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Ej. TRANSPORTE_PRIVADO"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="puntoRecogida"
+                                       class="form-label fw-semibold">
+
+                                    Punto de recogida
+
+                                </label>
+
+                                <input id="puntoRecogida"
+                                       name="puntoRecogida"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Lugar de recogida"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="puntoDestino"
+                                       class="form-label fw-semibold">
+
+                                    Punto de destino
+
+                                </label>
+
+                                <input id="puntoDestino"
+                                       name="puntoDestino"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Lugar de destino"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="fechaHoraTransporte"
+                                       class="form-label fw-semibold">
+
+                                    Fecha y hora
+
+                                </label>
+
+                                <input id="fechaHoraTransporte"
+                                       name="fechaHora"
+                                       type="datetime-local"
+                                       class="form-control"
+                                       disabled>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label for="costoTransporte"
+                                       class="form-label fw-semibold">
+
+                                    Costo total del transporte
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₡
+                                    </span>
+
+                                    <input id="costoTransporte"
+                                           name="costoTotalTransporte"                                   type="number"
+                                           class="form-control"
+                                           min="0"
+                                           step="0.01"
+                                           placeholder="0.00"
+                                           disabled>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTONES -->
+
+                        <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+
+                            <button type="reset"
+                                    class="btn btn-outline-secondary px-4">
+
+                                Limpiar
+
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-reservar px-4">
+
+                                <i class="bi bi-save me-2"></i>
+
+                                Registrar reserva
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- ========================================================= -->
+                    <!-- EDITAR -->
+                    <!-- ========================================================= -->
+
+                    <form th:if="${editarReserva != null}"
+                          th:action="@{/modulos/reservas/editar}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="idReserva"
+                               th:value="${editarReserva['ID_RESERVA']}">
+
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+
+                                <label for="viajeEditar"
+                                       class="form-label fw-semibold">
+
+                                    Viaje
+
+                                </label>
+
+                                <input id="viajeEditar"
+                                       type="text"
+                                       class="form-control"
+                                       th:value="${'Viaje #' + editarReserva['ID_VIAJE']}"
+                                       readonly>
+
+                            </div>
+
+
+                            <div class="col-md-3">
+
+                                <label for="tipoReservaEditar"
+                                       class="form-label fw-semibold">
+
+                                    Tipo de reserva
+
+                                </label>
+
+                                <select id="tipoReservaEditar"
+                                        name="tipoReserva"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="VUELO"
+                                            th:selected="${editarReserva['TIPO_RESERVA'] == 'VUELO'}">
+                                        Vuelo
+                                    </option>
+
+                                    <option value="HOSPEDAJE"
+                                            th:selected="${editarReserva['TIPO_RESERVA'] == 'HOSPEDAJE'}">
+                                        Hospedaje
+                                    </option>
+
+                                    <option value="TRANSPORTE"
+                                            th:selected="${editarReserva['TIPO_RESERVA'] == 'TRANSPORTE'}">
+                                        Transporte
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="col-md-3">
+
+                                <label for="estadoReservaEditar"
+                                       class="form-label fw-semibold">
+
+                                    Estado
+
+                                </label>
+
+                                <select id="estadoReservaEditar"
+                                        name="estadoReserva"
+                                        class="form-select"
+                                        required>
+
+                                    <option value="PENDIENTE"
+                                            th:selected="${editarReserva['ESTADO_RESERVA'] == 'PENDIENTE'}">
+                                        Pendiente
+                                    </option>
+
+                                    <option value="CONFIRMADA"
+                                            th:selected="${editarReserva['ESTADO_RESERVA'] == 'CONFIRMADA'}">
+                                        Confirmada
+                                    </option>
+
+                                    <option value="CANCELADA"
+                                            th:selected="${editarReserva['ESTADO_RESERVA'] == 'CANCELADA'}">
+                                        Cancelada
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <label for="costoEditar"
+                                       class="form-label fw-semibold">
+
+                                    Costo
+
+                                </label>
+
+                                <div class="input-group">
+
+                                    <span class="input-group-text">
+                                        ₡
+                                    </span>
+
+                                    <input id="costoEditar"
+                                           name="costo"
+                                           type="number"
+                                           class="form-control"
+                                           min="0"
+                                           step="0.01"
+                                           th:value="${editarReserva['COSTO']}"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <label for="proveedorEditar"
+                                       class="form-label fw-semibold">
+
+                                    Proveedor
+
+                                </label>
+
+                                <input id="proveedorEditar"
+                                       name="proveedor"
+                                       type="text"
+                                       class="form-control"
+                                       th:value="${editarReserva['PROVEEDOR']}"
+                                       required>
+
+                            </div>
+
+
+                            <div class="col-md-4">
+
+                                <label for="codigoReservaEditar"
+                                       class="form-label fw-semibold">
+
+                                    Código de reserva
+
+                                </label>
+
+                                <input id="codigoReservaEditar"
+                                       name="codigoReserva"
+                                       type="text"
+                                       class="form-control"
+                                       th:value="${editarReserva['CODIGO_RESERVA']}"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="d-flex flex-wrap justify-content-end gap-3 mt-4">
+
+                            <a th:href="@{/modulos/reservas}"
+                               class="btn btn-outline-secondary px-4">
+
+                                Cancelar
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-reservar px-4">
+
+                                <i class="bi bi-save me-2"></i>
+
+                                Guardar cambios
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================================================= -->
+            <!-- RESERVAS REGISTRADAS -->
+            <!-- ============================================================= -->
+
+            <section class="card border-0 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                        <div>
+
+                            <h2 class="h4 fw-bold mb-1">
+                                Reservas registradas
+                            </h2>
+
+                            <p class="text-secondary mb-0">
+                                Consulte las reservas asociadas a los viajes corporativos.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        Viaje
+                                    </th>
+
+                                    <th>
+                                        Tipo
+                                    </th>
+
+                                    <th>
+                                        Costo
+                                    </th>
+
+                                    <th>
+                                        Estado
+                                    </th>
+
+                                    <th>
+                                        Proveedor
+                                    </th>
+
+                                    <th>
+                                        Código
+                                    </th>
+
+                                    <th>
+                                        Detalle
+                                    </th>
+
+                                    <th class="text-center">
+                                        Acciones
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <tr th:each="reserva : ${reservas}">
+
+                                    <td th:text="${reserva['DESTINO'] ?: '-'}">
+                                        -
+                                    </td>
+
+                                    <td th:text="${reserva['TIPO_RESERVA']}">
+                                        -
+                                    </td>
+
+                                    <td>
+
+                                        ₡<span th:text="${reserva['COSTO']}">
+                                            0
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <span th:text="${reserva['ESTADO_RESERVA']}">
+                                            -
+                                        </span>
+
+                                    </td>
+
+                                    <td th:text="${reserva['PROVEEDOR']}">
+                                        -
+                                    </td>
+
+                                    <td th:text="${reserva['CODIGO_RESERVA']}">
+                                        -
+                                    </td>
+
+                                    <td th:text="${reserva['DETALLE']}">
+                                        -
+                                    </td>
+
+                                    <td class="text-center">
+
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <a th:href="@{/modulos/reservas(idReserva=${reserva['ID_RESERVA']})}"
+                                               class="btn btn-sm btn-outline-primary"
+                                               title="Editar reserva">
+
+                                                <i class="bi bi-pencil"></i>
+
+                                            </a>
+
+
+                                            <form th:action="@{/modulos/reservas/eliminar}"
+                                                  method="post"
+                                                  class="d-inline">
+
+                                                <input type="hidden"
+                                                       name="idReserva"
+                                                       th:value="${reserva['ID_RESERVA']}">
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        title="Eliminar reserva">
+
+                                                    <i class="bi bi-trash"></i>
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+                                <tr th:if="${#lists.isEmpty(reservas)}">
+
+                                    <td colspan="8"
+                                        class="text-center text-secondary py-5">
+
+                                        <i class="bi bi-calendar-x fs-1 d-block mb-3"></i>
+
+                                        No existen reservas registradas.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+
+        <!-- ============================================================= -->
+        <!-- MOSTRAR DETALLE SEGUN TIPO -->
+        <!-- ============================================================= -->
+
+        <script>
+
+            document.addEventListener("DOMContentLoaded", function () {
+
+                const tipoReserva = document.getElementById("tipoReserva");
+
+                if (!tipoReserva) {
+                    return;
+                }
+
+                const detalleVuelo = document.getElementById("detalleVuelo");
+                const detalleHospedaje = document.getElementById("detalleHospedaje");
+                const detalleTransporte = document.getElementById("detalleTransporte");
+
+                function desactivarCampos(contenedor) {
+
+                    const campos = contenedor.querySelectorAll("input, select");
+
+                    campos.forEach(function (campo) {
+                        campo.disabled = true;
+                        campo.required = false;
+                    });
+
+                }
+
+                function activarCampos(contenedor) {
+
+                    const campos = contenedor.querySelectorAll("input, select");
+
+                    campos.forEach(function (campo) {
+                        campo.disabled = false;
+                    });
+
+                }
+
+                function actualizarDetalle() {
+
+                    detalleVuelo.style.display = "none";
+                    detalleHospedaje.style.display = "none";
+                    detalleTransporte.style.display = "none";
+
+                    desactivarCampos(detalleVuelo);
+                    desactivarCampos(detalleHospedaje);
+                    desactivarCampos(detalleTransporte);
+
+
+                    if (tipoReserva.value === "VUELO") {
+
+                        detalleVuelo.style.display = "flex";
+
+                        activarCampos(detalleVuelo);
+
+                        document.getElementById("aerolinea").required = true;
+                        document.getElementById("numeroVuelo").required = true;
+                        document.getElementById("origen").required = true;
+                        document.getElementById("destino").required = true;
+                        document.getElementById("fechaSalida").required = true;
+                        document.getElementById("fechaLlegada").required = true;
+
+                    }
+
+
+                    if (tipoReserva.value === "HOSPEDAJE") {
+
+                        detalleHospedaje.style.display = "flex";
+
+                        activarCampos(detalleHospedaje);
+
+                        document.getElementById("hotel").required = true;
+                        document.getElementById("direccion").required = true;
+                        document.getElementById("fechaEntrada").required = true;
+                        document.getElementById("fechaSalidaHospedaje").required = true;
+                        document.getElementById("numeroConfirmacion").required = true;
+                        document.getElementById("costoHospedaje").required = true;
+
+                    }
+
+
+                    if (tipoReserva.value === "TRANSPORTE") {
+
+                        detalleTransporte.style.display = "flex";
+
+                        activarCampos(detalleTransporte);
+
+                        document.getElementById("proveedorTransporte").required = true;
+                        document.getElementById("tipoTransporte").required = true;
+                        document.getElementById("puntoRecogida").required = true;
+                        document.getElementById("puntoDestino").required = true;
+                        document.getElementById("fechaHoraTransporte").required = true;
+                        document.getElementById("costoTransporte").required = true;
+
+                    }
+
+                }
+
+
+                tipoReserva.addEventListener("change", actualizarDetalle);
+
+                actualizarDetalle();
+
+            });
+
+        </script>
+
+
     </body>
 </html>
